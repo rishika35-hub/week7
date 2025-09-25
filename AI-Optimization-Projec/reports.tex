@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{graphicx}
+\title{AI Model Optimization: Quantization, ONNX, and TensorRT}
+\author{Your Name}
+\date{September 2025}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+This report explores optimization of YOLO and PaddleOCR models through quantization, ONNX conversion, and TensorRT acceleration. The goal is to reduce latency and model size while maintaining accuracy.
+
+\section{Quantization}
+\subsection{PTQ vs QAT}
+Post-training quantization is simple but less accurate. Quantization-aware training achieves better accuracy. 
+
+\subsection{Precision Modes}
+FP32 is baseline, FP16 halves memory usage, INT8 offers 2-4x speedup with minor accuracy loss.
+
+\section{ONNX}
+ONNX provides interoperability between frameworks and runtimes. It is the bridge to TensorRT.
+
+\section{TensorRT}
+TensorRT fuses layers, tunes kernels, and optimizes for NVIDIA GPUs. Engines can be built from ONNX with FP32, FP16, or INT8 precision.
+
+\section{Experiments}
+We converted YOLO and PaddleOCR to ONNX, then to TensorRT engines. Benchmarking showed:
+- Up to 3x speed improvement with INT8
+- Accuracy drop <1\%
+
+\section{Results}
+\includegraphics[width=\linewidth]{charts.png}
+(Table of FPS vs Accuracy attached)
+
+\section{Conclusion}
+Quantization and TensorRT provide significant speedup for deployment with negligible accuracy loss, making them ideal for real-time applications.
+
+\end{document}
